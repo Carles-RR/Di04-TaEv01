@@ -41,13 +41,14 @@ const browserPromise = puppeteer.launch({
   // TODO DONE - Configurar Puppeteer para iniciar Chromium sin interfaz y con los
   // argumentos necesarios para el entorno de ejecución.
   headless: true,
+  args: ['--no-sandbox', '--disable-setuid-sandbox'],
 });
 
 // Recibe el documento HTML enviado por la aplicación y responde con un PDF.
 // Los genéricos de `Request` indican a TypeScript que el cuerpo tiene la forma
 // de `InformeRequestBody`; así `req.body.html` queda tipado como opcional.
 // TODO - Añadir ruta de la api
-app.post('', async (req: Request<unknown, unknown, InformeRequestBody>, res: Response) => {
+app.post('/api/informe', async (req: Request<unknown, unknown, InformeRequestBody>, res: Response) => {
   
   //Es equivalante a -> const html = req.body.html
   const { html } = req.body;
@@ -92,6 +93,7 @@ app.post('', async (req: Request<unknown, unknown, InformeRequestBody>, res: Res
       format: 'A4',
       printBackground: true,
       //TODO - Añadir displayHeaderFooter: true
+      displayHeaderFooter: true,
       
       //TODO - Podéis modificar y probar con diferentes márgenes 
       margin: { top: '28mm', bottom: '22mm', left: '12mm', right: '12mm' },
@@ -101,10 +103,14 @@ app.post('', async (req: Request<unknown, unknown, InformeRequestBody>, res: Res
       // `displayHeaderFooter` debe ser `true` para que se muestren.
       // TODO - Crear DIV's con style's para añadir un título y un footer
       headerTemplate: `
-        
+        <div style="width:100%; font-size:10px; padding:0 12mm; color:#555; text-align:left;">
+          Informe de restaurantes
+        </div>
       `,
       footerTemplate: `
-        
+        <div style="width:100%; font-size:9px; padding:0 12mm; color:#555; text-align:right;">
+          Página <span class="pageNumber"></span> de <span class="totalPages"></span>
+        </div>
       `,
     });
 
