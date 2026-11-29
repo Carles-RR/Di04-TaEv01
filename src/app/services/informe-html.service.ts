@@ -34,7 +34,12 @@ export class InformeHtmlService {
     // evita escribir "null" o "undefined" si un campo no tiene valor.
     // Aquí dibujaríamos el tr de cada restaurante, luego la mostraremos en el return
     const filas = restaurantes.map(r => `
-      
+      <tr>
+        <td>${r.documentName ?? ''}</td>
+        <td>${r.territory ?? ''}</td>
+        <td>${r.locality ?? ''}</td>
+        <td>${r.restorationType ?? ''}</td>
+      </tr>
     `).join('');
 
     // TODO - Definir los títulos y recorrer las imágenes Base64 para crear las
@@ -45,13 +50,13 @@ export class InformeHtmlService {
     // del método obtenerImagenes, de esta manera sabemos qué título poner a cada gráfica
     const titulosGraficos: Record<string, string> = {
       //Título para bar chart vertical
-      
+      territorios: 'Restaurantes por territorio',
       //Título para line chart
-      
+      distinciones: 'Distinciones gastronómicas por territorio',
       //Título para bar chart horizontal
-      
+      tipos: 'Restaurantes por tipo de establecimiento',
       //Título para doughnut chart
-      
+      localidades: 'Localidades con más restaurantes',
     };
     // TODO DONE 
     // Object.entries() recorre el mapa de imágenes y genera una figura por
@@ -71,8 +76,14 @@ export class InformeHtmlService {
     // predicate del filter permite que TypeScript trate el resultado como
     // string[] y no como una mezcla de string y valores falsy.
     // Primero creamos un array con lo filtros aplicados para después crear resumenFiltros.
-    const filtrosAplicados = [];
-    const resumenFiltros = null;
+    const filtrosAplicados = [
+      filtros.busqueda ? `Búsqueda: "${filtros.busqueda}"` : '',
+      filtros.territorios.length ? `Territorios: ${filtros.territorios.join(', ')}` : '',
+      filtros.localidades.length ? `Localidades: ${filtros.localidades.join(', ')}` : '',
+    ].filter((f): f is string => !!f);
+    const resumenFiltros = filtrosAplicados.length
+      ? filtrosAplicados.join(' · ')
+      : 'Sin filtros: el informe contiene todos los restaurantes';
     // TODO - Completar los estilos de impresión, portada, filtros, tabla y
     // sección de gráficos del documento PDF.
     // La plantilla es un template literal para poder insertar datos dinámicos
@@ -85,6 +96,23 @@ export class InformeHtmlService {
         <meta charset="UTF-8">
         <style>
           <!-- TODO - Añadir clases para darle estilo a nuestro pdf --> 
+          html { }
+          body { font-family: Arial, sans-serif; font-size: 11px; color: #222; margin: 0; }
+          .portada { border-bottom: 3px solid #3880ff; padding-bottom: 10px; margin-bottom: 16px; }
+          .portada h1 { font-size: 22px; margin: 0 0 6px; color: #3880ff; }
+          .portada p { margin: 2px 0; color: #555; }
+          .filtros { background: #f4f5f8; border-left: 4px solid #3880ff; padding: 8px 12px; margin-bottom: 18px; }
+          h2 { font-size: 15px; margin: 20px 0 8px; color: #333; }
+          table { width: 100%; border-collapse: collapse; }
+          thead { display: table-header-group; }
+          th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+          th { background: #3880ff; color: #fff; }
+          tr { break-inside: avoid; }
+          tr:nth-child(even) { background: #f4f5f8; }
+          .graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+          .grafico { margin: 0; break-inside: avoid; text-align: center; }
+          .grafico img { width: 100%; height: auto; }
+          .grafico figcaption { font-size: 10px; color: #555; margin-top: 4px; }
         </style>
       </head>
       <body>
@@ -94,7 +122,25 @@ export class InformeHtmlService {
         -- filas
         -- graficos
         -->
-        
+        <div class="portada">
+          <h1>Informe de restaurantes</h1>
+          <p>Guía Euskadi · Generado el ${new Date().toLocaleDateString('es-ES')} · ${restaurantes.length} restaurantes</p>
+        </div>
+
+        <div class="filtros">
+          <strong>Filtros aplicados:</strong> ${resumenFiltros}
+        </div>
+
+        <h2>Restaurantes seleccionados</h2>
+        <table>
+          <thead>
+            <tr><th>Nombre</th><th>Territorio</th><th>Localidad</th><th>Tipo</th></tr>
+          </thead>
+          <tbody>${filas}</tbody>
+        </table>
+
+        <h2 style="break-before: page;">Gráficos</h2>
+        <section class="graficos">${graficos}</section>
       </body>
       </html>
     `;
