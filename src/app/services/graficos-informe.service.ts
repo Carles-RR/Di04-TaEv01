@@ -215,11 +215,11 @@ export class GraficosInformeService {
       type: 'bar',
       data: {
         // TODO - Para labels, recogeremos solo el primer valor string y haremos uso de un map para crear un objeto como ['Araba', 'Bizkaia', 'Gipuzkoa']
-        labels: [],
+        labels: valores.map(([tipo]) => tipo),
         datasets: [{ 
           label: 'Restaurantes', 
           // TODO - Para data, recogeremos solo el segundo valor number y haremos uso de un map para crear un objeto como [5, 10, 20]
-          data: [], 
+          data: valores.map(([, cantidad]) => cantidad),
           backgroundColor: valores.map((_, index) => `${this.colors[index % this.colors.length]}bb`), 
           borderColor: valores.map((_, index) => this.colors[index % this.colors.length]), 
           borderWidth: 2, 
@@ -238,10 +238,10 @@ export class GraficosInformeService {
       type: 'doughnut',
       data: {
         // TODO - Para labels, recogeremos solo el primer valor string y haremos uso de un map para crear un objeto como ['Araba', 'Bizkaia', 'Gipuzkoa']
-        labels: [],
+        labels: valores.map(([localidad]) => localidad),
         datasets: [{ 
           // TODO - Para data, recogeremos solo el segundo valor number y haremos uso de un map para crear un objeto como [5, 10, 20]
-          data: [], 
+          data: valores.map(([, cantidad]) => cantidad),
           backgroundColor: valores.map((_, index) => `${this.colors[index % this.colors.length]}bb`), 
           borderColor: valores.map((_, index) => this.colors[index % this.colors.length]), 
           borderWidth: 2, 

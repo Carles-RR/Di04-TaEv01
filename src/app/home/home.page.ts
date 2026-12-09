@@ -279,6 +279,7 @@ export class HomePage {
 
     try {
       const lista = await this.restauranteService.getAll();
+      lista.sort((a, b) => a.documentName.localeCompare(b.documentName, 'es'));
       this.restaurantesCargados.set(lista);
       this.estadoCarga.set('');
       await this.mostrarToast(`✅ ${lista.length} restaurantes cargados`, 'success');

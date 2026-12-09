@@ -98,8 +98,8 @@ export class InformeHtmlService {
           <!-- TODO - Añadir clases para darle estilo a nuestro pdf --> 
           html { }
           body { font-family: Arial, sans-serif; font-size: 11px; color: #222; margin: 0; }
-          .portada { border-bottom: 3px solid #3880ff; padding-bottom: 10px; margin-bottom: 16px; }
-          .portada h1 { font-size: 22px; margin: 0 0 6px; color: #3880ff; }
+          .portada { border-bottom: 3px solid #3880ff; padding-top: 90mm; padding-bottom: 10px; margin-bottom: 16px; break-after: page; }
+          .portada h1 { font-size: 36px; margin: 0 0 10px; color: #3880ff; }
           .portada p { margin: 2px 0; color: #555; }
           .filtros { background: #f4f5f8; border-left: 4px solid #3880ff; padding: 8px 12px; margin-bottom: 18px; }
           h2 { font-size: 15px; margin: 20px 0 8px; color: #333; }
