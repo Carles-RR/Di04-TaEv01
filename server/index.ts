@@ -106,7 +106,7 @@ app.post('/api/informe', async (req: Request<unknown, unknown, InformeRequestBod
         <div style="width:100%; font-family:Arial, sans-serif; font-size:10px; padding:0 12mm;">
           <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #2563eb; padding-bottom:6px;">
             <span style="font-weight:bold; letter-spacing:0.5px; color:#1e293b;">
-              <span style="color:#999; margin-right:8px;">G</span>GUÍA DE RESTAURANTES EUSKADI
+              GUÍA DE RESTAURANTES EUSKADI
             </span>
             <span style="color:#1e293b;">INFORME DE RESULTADOS</span>
           </div>
@@ -115,7 +115,7 @@ app.post('/api/informe', async (req: Request<unknown, unknown, InformeRequestBod
       footerTemplate: `
         <div style="width:100%; font-family:Arial, sans-serif; font-size:9px; padding:0 12mm;">
           <div style="display:flex; justify-content:space-between; border-top:1px solid #cbd5e1; padding-top:6px; color:#475569;">
-            <span>Guía de Restaurantes Euskadi · Documento generado automáticamente</span>
+            <span>Guía de Restaurantes Euskadi</span>
             <span>Página <b class="pageNumber"></b> de <b class="totalPages"></b></span>
           </div>
         </div>
